@@ -1,0 +1,920 @@
+:root{
+  --bg1:#0f1724;
+  --bg2:#2b2130;
+  --primary:#ff8c28;
+  --accent:#8bf28b;
+  --muted:#9aa3ad;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+
+  font-family:Inter, system-ui, sans-serif;
+
+  color:var(--muted);
+
+  background:
+    linear-gradient(rgba(15,23,36,.88), rgba(43,33,48,.94)),
+    url("assets/halloween-bg.png");
+
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+
+  position:fixed;
+  inset:0;
+
+  background:radial-gradient(
+    circle at center,
+    transparent 40%,
+    rgba(0,0,0,.65)
+  );
+
+  pointer-events:none;
+
+  z-index:-1;
+}
+
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:28px;
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  overflow:hidden;
+  border-radius:12px;
+  padding:40px 24px 56px;
+  color:#fff;
+}
+
+.hero-bg{
+  position:absolute;
+  inset:0;
+  background-image:url('assets/spiral-hill.jpg'); /* FIXED PATH */
+  background-size:cover;
+  background-position:center;
+  opacity:.25;
+  filter:blur(2px);
+}
+
+.hero-bg::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.65));
+}
+
+.hero-inner{
+  position:relative;
+  text-align:center;
+}
+
+.kicker{
+  font-family:monospace;
+  font-size:12px;
+  letter-spacing:.3em;
+  color:var(--accent);
+  margin:0;
+}
+
+.title{
+  font-family:Georgia, serif;
+  font-weight:800;
+  font-size:48px;
+  margin:8px 0;
+}
+
+.title .happy{
+  display:block;
+  color:var(--primary);
+}
+
+.title .nightmare{
+  display:block;
+  font-style:italic;
+  color:#f3efe9;
+}
+
+.title .birthday{
+  display:block;
+  color:var(--accent);
+}
+
+.lead{
+  max-width:700px;
+  margin:12px auto;
+  color:rgba(255,255,255,0.92);
+}
+
+/* IMAGES */
+.hero-img{
+  width:100%;
+  max-width:900px;
+  border-radius:18px;
+  margin-top:18px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  transition:transform .3s ease;
+}
+
+.hero-img:hover{
+  transform:scale(1.02);
+}
+
+/* CAKE */
+.cake{
+  padding:40px 20px;
+  text-align:center;
+}
+
+.cake h2{
+  color:var(--primary);
+  font-family:serif;
+  font-size:28px;
+  margin:8px 0;
+}
+
+.muted{
+  color:rgba(255,255,255,0.75);
+}
+
+.candles{
+  font-size:22px;
+  letter-spacing:6px;
+}
+
+.cake-shape{
+  font-size:48px;
+  margin-top:8px;
+}
+
+/* CHARACTERS */
+.characters{
+  padding:28px 10px;
+}
+
+.characters h2{
+  text-align:center;
+  color:#f0e7d9;
+  font-family:serif;
+  font-size:28px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  margin-top:16px;
+}
+
+.card{
+  background:rgba(255,255,255,0.04);
+  padding:16px;
+  border-radius:12px;
+  color:#fff;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+.card h3{
+  margin:0;
+  color:var(--primary);
+}
+
+.role{
+  font-family:monospace;
+  font-size:11px;
+  letter-spacing:.16em;
+  color:var(--muted);
+  margin:6px 0;
+}
+
+.quote{
+  font-style:italic;
+  color:rgba(255,255,255,0.9);
+}
+
+/* OOGIE */
+.oogie{
+  display:flex;
+  gap:20px;
+  align-items:center;
+  padding:32px;
+  border-radius:12px;
+  margin-top:18px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  backdrop-filter:blur(6px);
+}
+
+.oogie-img{
+  width:320px;
+  border-radius:12px;
+  transition:transform .3s ease;
+}
+
+.oogie-img:hover{
+  transform:scale(1.02);
+}
+
+.oogie-copy h2{
+  color:var(--accent);
+  margin:0 0 8px 0;
+}
+
+.lucky{
+  font-size:20px;
+  color:var(--primary);
+  margin-top:10px;
+}
+
+/* FOOTER */
+.site-footer{
+  text-align:center;
+  padding:28px 0;
+  color:rgba(255,255,255,0.9);
+}
+
+.big{
+  font-size:26px;
+  margin:0;
+}
+
+/* RESPONSIVE */
+@media (max-width:700px){
+  .title{font-size:36px;}
+
+  .oogie{
+    flex-direction:column;
+  }
+
+  .oogie-img{
+    width:100%;
+  }
+}
+
+/* SELECTION */
+::selection{
+  background:var(--primary);
+  color:#000;
+}
+
+.candles{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin-top:10px;
+}
+
+.candle{
+  width:10px;
+  height:40px;
+  background:linear-gradient(#fff3b0, #ff8c28);
+  border-radius:4px;
+  position:relative;
+  transition:all .3s ease;
+}
+
+.candle::before{
+  content:"";
+  position:absolute;
+  top:-10px;
+  left:50%;
+  transform:translateX(-50%);
+  width:8px;
+  height:10px;
+  background:orange;
+  border-radius:50%;
+  box-shadow:0 0 10px orange;
+}
+
+/* button */
+.btn{
+  margin-top:15px;
+  padding:10px 16px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  background:#ff8c28;
+  color:#000;
+  font-weight:bold;
+}
+
+.cake-shape{
+  width:120px;
+  height:70px;
+  margin-top:12px;
+  background:linear-gradient(#8bf28b, #4caf50);
+  border-radius:12px;
+  position:relative;
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* frosting layer */
+.cake-shape::before{
+  content:"";
+  position:absolute;
+  top:-12px;
+  left:0;
+  width:100%;
+  height:20px;
+  background:linear-gradient(#fff, #ffd1dc);
+  border-radius:12px;
+}
+
+/* candles on cake */
+.cake-shape::after{
+  content:"";
+  position:absolute;
+  top:-28px;
+  left:50%;
+  transform:translateX(-50%);
+  width:6px;
+  height:18px;
+  background:#ff8c28;
+  border-radius:3px;
+  box-shadow:
+    -18px 0 #ff8c28,
+    -36px 0 #ff8c28,
+    18px 0 #ff8c28,
+    36px 0 #ff8c28;
+}
+
+/* CAKE SECTION */
+.cake{
+  padding:40px 20px;
+  text-align:center;
+}
+
+/* cake visual wrapper */
+.cake-visual{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-top:20px;
+}
+
+/* cake container */
+/* cake wrapper */
+.cake{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-top:20px;
+}
+
+/* cake */
+.cake-body{
+  width:320px;
+  height:100px;
+  background:linear-gradient(#8bf28b, #3d8f3d);
+  border-radius:14px;
+  position:relative;
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* frosting */
+.cake-body::before{
+  content:"";
+  position:absolute;
+  top:-14px;
+  left:0;
+  width:100%;
+  height:24px;
+  background:linear-gradient(#fff, #ffd1dc);
+  border-radius:14px;
+}
+
+/* number candles */
+.number-candles{
+  position:absolute;
+  top:-55px;
+
+  display:flex;
+  gap: 20px;
+
+  z-index:10;
+}
+
+/* each number */
+.number-candle{
+  position:relative;
+
+  font-size:72px;
+  font-weight:900;
+
+  color:#ff8c28;
+
+  text-shadow:
+    0 0 10px orange,
+    0 0 20px orange;
+
+  font-family:Georgia, serif;
+}
+
+/* flame */
+.number-candle::before{
+  content:"";
+  position:absolute;
+
+  top: 10px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  width:10px;
+  height:14px;
+
+  background:orange;
+
+  border-radius:50%;
+
+  box-shadow:0 0 15px orange;
+
+  animation:flicker .15s infinite alternate;
+}
+
+/* flame animation */
+@keyframes flicker{
+  from{
+    opacity:1;
+    transform:translateX(-50%) scale(1);
+  }
+
+  to{
+    opacity:.7;
+    transform:translateX(-50%) scale(1.15);
+  }
+}
+
+/* button */
+.btn{
+  margin-top:25px;
+  padding:10px 16px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  background:#ff8c28;
+  color:#000;
+  font-weight:bold;
+  transition:transform .2s ease;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+}
+
+/* animated background layer */
+body::before{
+  content:"";
+
+  position:fixed;
+  inset:0;
+
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,140,40,.12), transparent 30%),
+    radial-gradient(circle at 80% 30%, rgba(139,242,139,.08), transparent 30%),
+    radial-gradient(circle at 50% 80%, rgba(255,255,255,.06), transparent 40%);
+
+  filter:blur(40px);
+
+  animation:ambientMove 18s ease-in-out infinite alternate;
+
+  pointer-events:none;
+
+  z-index:-1;
+}
+
+/* floating stars/particles */
+body::after{
+  content:"";
+
+  position:fixed;
+  inset:0;
+
+  background-image:
+    radial-gradient(white 1px, transparent 1px);
+
+  background-size:60px 60px;
+
+  opacity:.08;
+
+  animation:starsMove 60s linear infinite;
+
+  pointer-events:none;
+
+  z-index:-1;
+}
+
+/* glowing movement */
+@keyframes ambientMove{
+
+  0%{
+    transform:translate(0px,0px) scale(1);
+  }
+
+  50%{
+    transform:translate(-20px,20px) scale(1.1);
+  }
+
+  100%{
+    transform:translate(20px,-10px) scale(1);
+  }
+}
+
+/* drifting stars */
+@keyframes starsMove{
+
+  from{
+    transform:translateY(0px);
+  }
+
+  to{
+    transform:translateY(-200px);
+  }
+}
+/* =========================
+   AMBIENT BACKGROUND
+========================= */
+
+.ambient{
+  position:fixed;
+  inset:0;
+
+  pointer-events:none;
+
+  overflow:hidden;
+
+  z-index:0;
+}
+
+/* glowing background */
+body::before{
+  content:"";
+
+  position:fixed;
+  inset:0;
+
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,140,40,.12), transparent 30%),
+    radial-gradient(circle at 80% 30%, rgba(139,242,139,.08), transparent 30%),
+    radial-gradient(circle at 50% 80%, rgba(255,255,255,.05), transparent 40%);
+
+  filter:blur(40px);
+
+  animation:ambientMove 18s ease-in-out infinite alternate;
+
+  z-index:-2;
+
+  pointer-events:none;
+}
+
+/* drifting stars */
+body::after{
+  content:"";
+
+  position:fixed;
+  inset:0;
+
+  background-image:
+    radial-gradient(white 1px, transparent 1px);
+
+  background-size:60px 60px;
+
+  opacity:.06;
+
+  animation:starsMove 80s linear infinite;
+
+  z-index:-2;
+
+  pointer-events:none;
+}
+
+/* =========================
+   BATS
+========================= */
+
+/* individual bats */
+.bat{
+  position:fixed;
+
+  font-size:34px;
+
+  opacity:.12;
+
+  pointer-events:none;
+
+  z-index:0;
+}
+
+/* bat positions */
+.bat1{
+  left:-10%;
+  bottom:10%;
+
+  animation:fly1 18s linear infinite;
+}
+
+.bat2{
+  left:-15%;
+  bottom:35%;
+
+  font-size:26px;
+
+  animation:fly2 22s linear infinite;
+}
+
+.bat3{
+  left:-12%;
+  bottom:60%;
+
+  font-size:42px;
+
+  animation:fly3 20s linear infinite;
+}
+
+.bat4{
+  left:-20%;
+  bottom:20%;
+
+  font-size:18px;
+
+  animation:fly4 26s linear infinite;
+}
+
+.bat5{
+  left:-18%;
+  bottom:75%;
+
+  font-size:30px;
+
+  animation:fly5 24s linear infinite;
+}
+
+/* animations */
+@keyframes fly1{
+  from{
+    transform:translate(0,0) rotate(0deg);
+  }
+
+  to{
+    transform:translate(120vw,-60vh) rotate(12deg);
+  }
+}
+
+@keyframes fly2{
+  from{
+    transform:translate(0,0);
+  }
+
+  to{
+    transform:translate(130vw,-20vh) rotate(-8deg);
+  }
+}
+
+@keyframes fly3{
+  from{
+    transform:translate(0,0);
+  }
+
+  to{
+    transform:translate(125vw,-80vh) rotate(10deg);
+  }
+}
+
+@keyframes fly4{
+  from{
+    transform:translate(0,0);
+  }
+
+  to{
+    transform:translate(140vw,-40vh) rotate(-15deg);
+  }
+}
+
+@keyframes fly5{
+  from{
+    transform:translate(0,0);
+  }
+
+  to{
+    transform:translate(135vw,-70vh) rotate(8deg);
+  }
+}
+
+/* =========================
+   GHOSTS
+========================= */
+
+.ghost{
+  position:absolute;
+
+  font-size:52px;
+
+  opacity:.10;
+
+  animation:ghostFloat ease-in-out infinite alternate;
+}
+
+.ghost1{
+  top:20%;
+  left:8%;
+
+  animation-duration:8s;
+}
+
+.ghost2{
+  top:65%;
+  right:10%;
+
+  animation-duration:11s;
+}
+
+/* =========================
+   PUMPKINS
+========================= */
+
+.pumpkin{
+  position:absolute;
+
+  font-size:40px;
+
+  opacity:.08;
+
+  animation:pumpkinFloat ease-in-out infinite alternate;
+}
+
+.pumpkin1{
+  bottom:12%;
+  left:15%;
+
+  animation-duration:9s;
+}
+
+.pumpkin2{
+  top:18%;
+  right:18%;
+
+  animation-duration:13s;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes ambientMove{
+
+  0%{
+    transform:translate(0px,0px) scale(1);
+  }
+
+  50%{
+    transform:translate(-20px,20px) scale(1.1);
+  }
+
+  100%{
+    transform:translate(20px,-10px) scale(1);
+  }
+}
+
+@keyframes starsMove{
+
+  from{
+    transform:translateY(0px);
+  }
+
+  to{
+    transform:translateY(-200px);
+  }
+}
+
+@keyframes batsFly{
+
+  from{
+    transform:translateX(0);
+  }
+
+  to{
+    transform:translateX(140vw);
+  }
+}
+
+@keyframes ghostFloat{
+
+  from{
+    transform:translateY(0px);
+  }
+
+  to{
+    transform:translateY(-20px);
+  }
+}
+
+@keyframes pumpkinFloat{
+
+  from{
+    transform:translateY(0px) rotate(-4deg);
+  }
+
+  to{
+    transform:translateY(-12px) rotate(4deg);
+  }
+}
+
+/* global fog layers */
+.global-fog{
+  position:fixed;
+
+  inset:-20%;
+
+  pointer-events:none;
+
+  opacity:.12;
+
+  filter:blur(60px);
+
+  z-index:-1;
+}
+
+/* fog colors */
+.fog-a{
+  background:
+    radial-gradient(circle,
+      rgba(255,140,40,.18),
+      transparent 60%);
+
+  animation:fogDrift1 22s ease-in-out infinite alternate;
+}
+
+.fog-b{
+  background:
+    radial-gradient(circle,
+      rgba(139,242,139,.12),
+      transparent 60%);
+
+  animation:fogDrift2 28s ease-in-out infinite alternate;
+}
+
+.fog-c{
+  background:
+    radial-gradient(circle,
+      rgba(255,255,255,.08),
+      transparent 60%);
+
+  animation:fogDrift3 35s ease-in-out infinite alternate;
+}
+
+/* animations */
+@keyframes fogDrift1{
+
+  from{
+    transform:translate(-10%, -5%);
+  }
+
+  to{
+    transform:translate(10%, 8%);
+  }
+}
+
+@keyframes fogDrift2{
+
+  from{
+    transform:translate(8%, -8%);
+  }
+
+  to{
+    transform:translate(-12%, 10%);
+  }
+}
+
+@keyframes fogDrift3{
+
+  from{
+    transform:translate(0%, 0%);
+  }
+
+  to{
+    transform:translate(5%, -10%);
+  }
+}
